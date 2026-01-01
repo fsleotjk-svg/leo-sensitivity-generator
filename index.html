@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FF Sensitivity Generator WORLDWIDE 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:#fff;
+}
+.container{max-width:440px;margin:20px auto;padding:15px;}
+h1{text-align:center;color:#38bdf8;}
+.card{
+background:#020617;
+border-radius:14px;
+padding:18px;
+box-shadow:0 0 20px rgba(56,189,248,.45);
+}
+input,select,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:none;
+font-size:15px;
+}
+input{
+background:#020617;
+color:#fff;
+border:1px solid #38bdf8;
+}
+select{
+background:#020617;
+color:#fff;
+border:1px solid #38bdf8;
+}
+button{
+background:#38bdf8;
+color:#000;
+font-weight:bold;
+cursor:pointer;
+}
+button.copy{background:#22c55e;}
+.result{margin-top:15px;line-height:1.7;font-size:15px;}
+.badge{
+display:inline-block;
+background:#16a34a;
+padding:4px 8px;
+border-radius:6px;
+font-size:12px;
+margin-bottom:8px;
+}
+.footer{text-align:center;font-size:12px;opacity:.7;margin-top:10px;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🔥 FF SENSI WORLDWIDE 2026</h1>
+
+<div class="card">
+
+<div class="badge">All Phones • Auto Detect • PRO 2026</div>
+
+<input id="model" placeholder="Type your phone model (any phone)">
+
+<select id="hs">
+<option value="80">Headshot 80%</option>
+<option value="85">Headshot 85%</option>
+<option value="90">Headshot 90%</option>
+<option value="93">Headshot 93%</option>
+<option value="97">Headshot 97% PRO</option>
+</select>
+
+<select id="aim">
+<option value="100">Aim 100%</option>
+<option value="95">Aim 95%</option>
+<option value="87">Aim 87%</option>
+</select>
+
+<select id="recoil">
+<option value="0">Recoil 0%</option>
+<option value="2">Recoil 2%</option>
+<option value="5">Recoil 5%</option>
+</select>
+
+<select id="fire">
+<option value="40">Fire Button 40%</option>
+<option value="46">Fire Button 46%</option>
+<option value="47">Fire Button 47%</option>
+<option value="49">Fire Button 49%</option>
+<option value="52">Fire Button 52% (2026)</option>
+<option value="55">Fire Button 55% (2026 PRO)</option>
+</select>
+
+<button onclick="generate()">GET SENSITIVITY 2026</button>
+
+<div class="result" id="out"></div>
+<button class="copy" onclick="copyText()">COPY SETTINGS</button>
+
+</div>
+
+<div class="footer">© FF Sensitivity Generator • WORLD EDITION 2026</div>
+</div>
+
+<script>
+function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function deviceLevel(name) {
+    name = name.toLowerCase();
+    if (name.includes("pro") || name.includes("ultra") || name.includes("iphone") || name.includes("16") || name.includes("15 pro")) return "high";
+    if (name.includes("note") || name.includes("a5") || name.includes("s2") || name.includes("s23") || name.includes("s24")) return "mid";
+    return "low";
+}
+
+function generate() {
+    let model = document.getElementById("model").value || "Unknown Device";
+    let hs = parseInt(document.getElementById("hs").value);
+    let aim = parseInt(document.getElementById("aim").value);
+    let recoil = parseInt(document.getElementById("recoil").value);
+    let fire = document.getElementById("fire").value;
+
+    let level = deviceLevel(model);
+
+    // Базаҳои нав барои 2026: ҳама sensitivity аз 0 то 200 доранд
+    let base = {
+        g: {min: 80, max: 140},   // General
+        r: {min: 75, max: 135},   // Red Dot
+        x2: {min: 70, max: 130},  // 2x Scope
+        x4: {min: 65, max: 125},  // 4x Scope
+        awm: {min: 30, max: 90},  // AWM Scope
+        look: {min: 90, max: 150} // Free Look
+    };
+
+    // Агар телефон high-end бошад — диапазонро каме баланд мебардорем
+    if (level === "high") {
+        base.g.max += 30;
+        base.r.max += 30;
+        base.x2.max += 25;
+        base.x4.max += 25;
+        base.awm.max += 20;
+        base.look.max += 20;
+    }
+    // Агар mid — миёна
+    if (level === "mid") {
+        base.g.min += 10; base.g.max += 10;
+        base.r.min += 10; base.r.max += 10;
+    }
+
+    // Boost аз интихобҳо
+    let hsBoost = hs === 80 ? 5 : hs === 85 ? 10 : hs === 90 ? 15 : hs === 93 ? 20 : 25;
+    let aimBoost = aim === 100 ? 15 : aim === 95 ? 8 : 0;
+    let recoilReduce = recoil === 0 ? 0 : recoil === 2 ? 5 : 10;
+
+    // Ҳисоб кардани диапазонҳо бо boost
+    let g_min = Math.max(0, base.g.min + hsBoost + aimBoost - recoilReduce);
+    let g_max = Math.min(200, base.g.max + hsBoost + aimBoost - recoilReduce);
+    let r_min = Math.max(0, base.r.min + hsBoost + aimBoost - recoilReduce);
+    let r_max = Math.min(200, base.r.max + hsBoost + aimBoost - recoilReduce);
+    let x2_min = Math.max(0, base.x2.min + hsBoost + aimBoost - recoilReduce);
+    let x2_max = Math.min(200, base.x2.max + hsBoost + aimBoost - recoilReduce);
+    let x4_min = Math.max(0, base.x4.min + hsBoost + aimBoost - recoilReduce);
+    let x4_max = Math.min(200, base.x4.max + hsBoost + aimBoost - recoilReduce);
+    let awm_min = Math.max(0, base.awm.min + hsBoost + aimBoost - recoilReduce);
+    let awm_max = Math.min(200, base.awm.max + hsBoost + aimBoost - recoilReduce);
+    let look_min = Math.max(0, base.look.min);
+    let look_max = Math.min(200, base.look.max + hsBoost);
+
+    // Генератсияи рақамҳои тасодуфӣ дар доираи 0-200
+    let g = rand(g_min, g_max);
+    let r = rand(r_min, r_max);
+    let x2 = rand(x2_min, x2_max);
+    let x4 = rand(x4_min, x4_max);
+    let awm = rand(awm_min, awm_max);
+    let look = rand(look_min, look_max);
+
+    window.finalText =
+        "DEVICE: " + model + "\n" +
+        "General: " + g + "\nRed Dot: " + r +
+        "\n2x Scope: " + x2 + "\n4x Scope: " + x4 +
+        "\nAWM Scope: " + awm + "\nFree Look: " + look +
+        "\nFire Button: " + fire + "%";
+
+    document.getElementById("out").innerHTML =
+        "<b>📱 Device:</b> " + model + "<br><br>" +
+        "General: <b>" + g + "</b><br>" +
+        "Red Dot: <b>" + r + "</b><br>" +
+        "2x Scope: <b>" + x2 + "</b><br>" +
+        "4x Scope: <b>" + x4 + "</b><br>" +
+        "AWM Scope: <b>" + awm + "</b><br>" +
+        "Free Look: <b>" + look + "</b><br>" +
+        "Fire Button: <b>" + fire + "%</b>";
+}
+
+function copyText() {
+    navigator.clipboard.writeText(window.finalText);
+    alert("Copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
